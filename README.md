@@ -1,141 +1,143 @@
-# 📱 BDM Smart Visit Assistant
+# BDM Smart Visit Assistant
 
-An intelligent outlet visit management and business analysis application designed to help Business Development Managers (BDMs) manage outlet visits, understand business performance, and make better decisions using historical data and AI-powered recommendations.
+An AI-powered Business Development Manager (BDM) visit planning and outlet intelligence application built using Python and Streamlit.
+
+The application helps BDMs manage outlet visits, understand billing performance, identify inactive outlets, generate AI-based business insights, track recommended actions, and maintain visit records.
 
 ## 1. Problem Statement
 
-Business Development Managers working with an Apple iPhone distributor are responsible for visiting retail outlets, monitoring sales performance, collecting payments, taking orders, and maintaining relationships with retailers.
+A Business Development Manager handling multiple retail outlets needs to monitor billing performance, identify outlets with declining business, plan follow-up visits, maintain outlet relationships, and record visit outcomes.
 
-However, managing hundreds of outlets creates several challenges:
+Managing these activities manually across hundreds of outlets can be time-consuming and may result in missed opportunities.
 
-- Difficulty identifying outlets that require immediate attention.
-- Limited visibility into outlet-wise billing performance.
-- Time-consuming analysis of historical visit records.
-- Inconsistent visit tracking and verification.
-- Lack of structured follow-up and action tracking.
-
-The BDM Smart Visit Assistant addresses these challenges through a centralized application that combines outlet information, billing analytics, visit management, and AI-powered business insights.
+The BDM Smart Visit Assistant provides a centralized application to analyze outlet performance, prioritize visits, support field activities, and track follow-up actions using historical business data and AI-generated insights.
 
 ## 2. Key Features
 
-### 📊 Dataset Overview
-- Displays total outlets, BDMs, billing records, and historical visits.
-- Provides a centralized view of the supplied business datasets.
+### Business Performance Dashboard
+- View outlet and BDM information.
+- Analyze monthly billing trends.
+- Track billing value and units.
+- Identify currently billing, stopped billing, and non-billing outlets.
+- Review historical outlet performance.
 
-### 👤 BDM Profile Selection
-- Allows BDMs to select their profiles.
-- Provides provisional outlet assignments based on historical visit patterns.
-- Displays assigned outlets and their priorities.
+### Outlet Visit Prioritization
+- Identify outlets requiring attention.
+- Consider billing activity and historical visit information.
+- Support follow-up planning for inactive and low-performing outlets.
+- Display outlet-specific business information before a visit.
 
-### 🎯 Outlet Prioritization
-- Categorizes outlets into High, Medium, and Low priority.
-- Helps BDMs identify outlets that may require attention.
+### Gemini AI Outlet Intelligence
+- Generate AI-based business summaries.
+- Analyze billing trends and outlet performance.
+- Identify potential business concerns.
+- Suggest follow-up opportunities and actions.
+- Use calculated business metrics as context for AI analysis.
 
-### 📈 Billing Analysis
-- Displays outlet-wise billing history.
-- Shows monthly billing values and units.
-- Helps identify sales trends and business opportunities.
+### AI Visit Action Tracker
+- Maintain outlet-specific recommended activities.
+- Track actions using Pending, In Progress, and Completed statuses.
+- Add remarks to individual actions.
+- Persist action status and remarks using SQLite.
+- View action completion summaries.
 
-### 🏪 Outlet Visit Management
-- Displays outlet information, including name, type, town, and status.
-- Provides outlet-type-specific visit checklists.
-- Captures payment details, orders, issues, remarks, and follow-up dates.
+### Visit Management
+- Display a visit checklist based on outlet type.
+- Record visit outcomes.
+- Capture payment collection details.
+- Record whether an order was taken and its value.
+- Add outlet issues, remarks, and follow-up dates.
+- Save visit records to a local SQLite database.
 
-### 📍 GPS-Based Visit Verification
-- Uses browser geolocation to capture the BDM's current coordinates.
-- Calculates the distance between the BDM and the selected outlet.
-- Displays location status based on the configured proximity threshold.
-- Treats GPS as supporting evidence rather than definitive proof of a visit.
+### GPS-Based Visit Verification
+- Capture browser location when permission is available.
+- Calculate the distance between the current location and outlet coordinates.
+- Display proximity information.
+- Record GPS coordinates and location status when available.
 
-### 🕘 Visit History
-- Displays historical visits from the supplied dataset.
-- Combines historical records with newly recorded application visits.
-- Maintains newly submitted visits in SQLite.
+GPS information is treated as supporting evidence only. The application allows visits to be recorded even when GPS is unavailable.
 
-### 🤖 AI-Powered Outlet Intelligence
-- Uses Google Gemini to analyze outlet performance.
-- Summarizes billing trends and historical visit information.
-- Identifies potential business concerns.
-- Generates recommendations to support the BDM's next visit.
-
-### 📋 AI Visit Action Tracker
-- Maintains recommended activities for each outlet.
-- Tracks Pending, In Progress, and Completed actions.
-- Allows BDMs to add remarks.
-- Saves action updates in SQLite.
+### Visit History
+- Display supplied historical visit records.
+- Combine historical records with newly recorded application visits.
+- Filter visits by BDM and outlet.
+- Maintain new visit records separately from the original CSV dataset.
 
 ## 3. Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Application development |
-| Streamlit | User interface |
+| Python | Application development and data processing |
+| Streamlit | Interactive web application |
 | Pandas | Dataset processing and analysis |
-| SQLite | Visit records and action tracking |
-| Google Gemini API | AI-powered outlet intelligence |
+| Matplotlib | Billing trend visualization |
+| SQLite | Visit and action tracker persistence |
+| Google Gemini API | AI-generated outlet intelligence |
 | Streamlit Geolocation | Browser-based location capture |
-| Matplotlib | Data visualization |
 
-## 4. Project Structure
+## 4. Dataset Information
+
+The application uses the following supplied datasets:
+
+| Dataset | Description | Records |
+|---|---|---:|
+| `bdms.csv` | BDM profiles and territories | 12 |
+| `outlets.csv` | Outlet details and metadata | 820 |
+| `billing-monthly.csv` | Monthly billing value and units | 2,142 |
+| `visit-log.csv` | Historical outlet visit records | 5,904 |
+
+The datasets contain information about BDMs, outlet profiles, billing performance, and historical visits.
+
+## 5. Project Structure
 
 ```text
-Intersect-BDM-Assistant/
+BDM-Smart-Visit-Assistant/
 │
 ├── app.py
-├── test_gemini.py
+├── analysis.py
 ├── explore.py
+├── priority_analysis.py
+├── validation.py
+├── visit_analysis.py
+├── visit_recency.py
+├── combined_analysis.py
+├── bdm_assignment_analysis.py
+├── check_bdm_ties.py
+├── check_reactivated.py
+├── test_gemini.py
 │
 ├── data/
 │   ├── bdms.csv
-│   ├── billing-monthly.csv
 │   ├── outlets.csv
+│   ├── billing-monthly.csv
 │   └── visit-log.csv
 │
 ├── .streamlit/
 │   └── secrets.toml
 │
-├── bdm_visits.db
 ├── requirements.txt
 ├── README.md
-└── AI-USAGE.md
+├── AI-USAGE.md
+└── .gitignore
 ```
 
-The SQLite database is created automatically when the application runs for the first time.
-
-## 5. Dataset Description
-
-The application uses four supplied datasets:
-
-| Dataset | Description |
-|---|---|
-| bdms.csv | BDM profiles and territory information |
-| outlets.csv | Outlet details, type, location, and status |
-| billing-monthly.csv | Monthly outlet billing information |
-| visit-log.csv | Historical outlet visit records |
-
-Dataset overview:
-
-- 820 outlets
-- 12 BDMs
-- 2,142 billing records
-- 5,904 historical visit records
+The SQLite database is created locally when the application runs.
 
 ## 6. Installation and Setup
 
 ### Prerequisites
-
 - Python 3.10 or later
-- pip
+- Git
 - Google Gemini API key
 
-### Step 1: Clone the repository
+### Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd Intersect-BDM-Assistant
+git clone https://github.com/Kabilan4905/BDM-Smart-Visit-Assistant.git
+cd BDM-Smart-Visit-Assistant
 ```
 
-### Step 2: Create a virtual environment
+### Create a Virtual Environment
 
 Windows:
 
@@ -144,26 +146,17 @@ python -m venv venv
 venv\Scripts\activate
 ```
 
-Linux/macOS:
-
-```bash
-python -m venv venv
-source venv/bin/activate
-```
-
-### Step 3: Install dependencies
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 4: Configure the Gemini API key
+### Configure Gemini API
 
-Create the following file:
+Create a folder named `.streamlit` in the project root if it does not already exist.
 
-`.streamlit/secrets.toml`
-
-Add:
+Inside it, create `secrets.toml`:
 
 ```toml
 GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
@@ -171,59 +164,57 @@ GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
 
 Replace the placeholder with your own Gemini API key.
 
-**Important:** Never upload your API key or `secrets.toml` to GitHub.
+Do not upload this file or expose the API key publicly.
 
-### Step 5: Run the application
+### Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser.
+The application will open in the browser at the local Streamlit address.
 
-## 7. How to Use the Application
+## 7. How to Use
 
 1. Launch the application.
-2. Select your BDM profile.
-3. View the provisionally assigned outlets.
-4. Select an outlet based on its visit priority.
-5. Review outlet details and billing history.
-6. Generate AI-powered outlet intelligence.
-7. Review and update recommended actions.
-8. Complete the outlet visit checklist.
-9. Record payments, orders, issues, and remarks.
+2. Select a BDM to view the associated outlet information.
+3. Select an outlet to review its profile and billing history.
+4. Examine visit history and business performance.
+5. Generate Gemini AI Outlet Intelligence for business insights.
+6. Review the recommended actions in the AI Visit Action Tracker.
+7. Update action status and add remarks.
+8. Start a visit and complete the outlet-specific checklist.
+9. Record payment, order, issues, remarks, and follow-up details.
 10. Save the visit and review it in Visit History.
 
 ## 8. Assumptions and Limitations
 
-### Assumptions
-
-- Historical visit frequency is used to infer provisional BDM-to-outlet assignments.
-- The supplied billing dataset represents the available billing period.
-- AI recommendations are decision-support suggestions and should be validated by the BDM.
-- GPS proximity is treated as supporting evidence of a visit.
-
-### Limitations
-
-- Provisional outlet assignments may not match official territory allocations.
-- Some outlets have missing location coordinates or incomplete information.
-- Browser geolocation depends on device capabilities and user permission.
-- GPS proximity alone cannot distinguish adjacent retail outlets.
-- AI-generated recommendations may occasionally be inaccurate.
-- The current application does not provide centralized multi-user synchronization.
+- Outlet ownership is provisionally inferred from historical visit patterns where official ownership information is unavailable.
+- Historical visit data is read from the supplied CSV and is not modified by the application.
+- New visits and action tracker updates are stored in a local SQLite database.
+- The application is designed as a local prototype and does not provide centralized multi-user database synchronization.
+- Browser GPS depends on device support, browser permissions, and location accuracy.
+- Some outlet records may have missing coordinates or incomplete metadata.
+- AI-generated insights are advisory and should be verified by the BDM before taking business decisions.
+- The Gemini API requires a valid API key and internet connectivity.
 
 ## 9. Future Improvements
 
-- Integrate official BDM territory assignments.
-- Improve outlet-specific AI action generation.
-- Add centralized cloud database support.
-- Introduce manager dashboards and performance reports.
-- Improve visit verification using additional evidence.
-- Add automated follow-up reminders.
-- Support offline visit recording and synchronization.
+- Centralized cloud database for multiple BDMs.
+- Official BDM-to-outlet mapping.
+- Improved visit route planning and optimization.
+- Advanced outlet sales forecasting.
+- Automated alerts for inactive and declining outlets.
+- Role-based access and authentication.
+- Mobile-friendly field visit interface.
+- Integration with distributor billing and CRM systems.
 
 ## 10. Conclusion
 
-The BDM Smart Visit Assistant brings outlet management, billing analysis, visit recording, location-based verification, and AI-powered business intelligence into one application.
+The BDM Smart Visit Assistant combines business data analysis, AI-generated intelligence, visit management, and action tracking into a single application.
 
-It aims to reduce manual effort, improve outlet visit planning, and help Business Development Managers make more informed business decisions.
+It helps BDMs understand outlet performance, prioritize follow-up activities, maintain visit records, and make more informed business decisions.
+
+## GitHub Repository
+
+https://github.com/Kabilan4905/BDM-Smart-Visit-Assistant
